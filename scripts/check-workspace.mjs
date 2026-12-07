@@ -83,8 +83,8 @@ async function billingSetup() {
 try {
   await resetFirebase(); delete process.env.BILLING_ADMIN_UIDS; delete process.env.BILLING_ADMIN_EMAILS;
   await test('The exact ten requested categories have stable, distinct IDs and a six-Pin ceiling', () => {
-    assert.deepEqual(CATEGORIES.map(row => row.label), ['Home Decor & Interior Design', 'Food & Recipes', 'Fashion & Style', 'Beauty & Skincare', 'DIY & Crafts', 'Wedding & Events', 'Travel & Tourism', 'Gardening & Outdoor Living', 'Health, Fitness & Wellness', 'Parenting & Kids']);
-    assert.equal(new Set(CATEGORY_IDS).size, 10); assert.equal(MAX_PINS_PER_DAY, 6);
+    assert.deepEqual(CATEGORIES.map(row => row.label), ['Home Decor & Interior Design', 'Food & Recipes', 'Fashion & Style', 'Beauty & Skincare', 'DIY & Crafts', 'Wedding & Events', 'Travel & Tourism', 'Gardening & Outdoor Living', 'Health, Fitness & Wellness', 'Parenting & Kids', 'Small Apartment Organization']);
+    assert.equal(new Set(CATEGORY_IDS).size, 11); assert.equal(MAX_PINS_PER_DAY, 6);
   });
   await test('Every daily quantity from one through six validates with its own editable slots', () => { for (let count = 1; count <= 6; count++) assert.equal(normalizeAutomationSchedule(rawAutomation({ dailyLimit: count, postingTimes: suggestedTimes(count) })).postingTimes.length, count); });
   await test('The server rejects zero, seven, ten, decimal and string daily quantities', () => { for (const count of [0, 7, 10, 1.5, '6', NaN]) assert.throws(() => normalizeAutomationSchedule(rawAutomation({ dailyLimit: count }))); });

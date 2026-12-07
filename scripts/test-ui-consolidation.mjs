@@ -39,7 +39,7 @@ test('A tool page has one fixed task, not another duplicated tool selector',asyn
  const ui=await source('components/ai/AIStudio.js');assert.match(ui,/const task=tool.id/);assert(!/setTask|role="tablist"|aria-label="AI tool"/.test(ui));assert.match(ui,/href="\/content-studio"/);
 });
 test('Pin Generator suggestions always use the ten canonical product categories',async()=>{
- const ui=await source('components/pin-generator/PinGenerator.js');assert.equal(CATEGORIES.length,10);assert.match(ui,/CATEGORIES\.map\(\(category\)/);assert.match(ui,/data-testid="pin-category-suggestion"/);assert.match(ui,/setTopic\(category\.label\)/);assert(!ui.includes('const EXAMPLES'));
+ const ui=await source('components/pin-generator/PinGenerator.js');assert.equal(CATEGORIES.length,11);assert.match(ui,/CATEGORIES\.map\(\(category\)/);assert.match(ui,/data-testid="pin-category-suggestion"/);assert.match(ui,/setTopic\(category\.label\)/);assert(!ui.includes('const EXAMPLES'));
 });
 test('Pin artwork is direct in Pin Generator; Content Studio Artwork is blog-featured only',async()=>{
  const files=await javascript('components'),renderers=[];for(const file of files)if((await source(file)).includes('<ImageGenerator'))renderers.push(file);
